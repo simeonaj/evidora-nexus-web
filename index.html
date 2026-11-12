@@ -1,0 +1,251 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Evidora Nexus — AI Research Intelligence. Discover evidence, identify opportunities, and build stronger research.">
+<title>Evidora Nexus — AI Research Intelligence</title>
+<style>
+:root {
+    --navy: #0b1f33;
+    --blue: #176b87;
+    --teal: #168c8c;
+    --gold: #d6a84f;
+    --light: #f5f8fa;
+    --text: #203040;
+    --muted: #667788;
+    --white: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: var(--navy);
+    color: white;
+}
+.logo {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+.logo span { color: var(--gold); }
+nav a {
+    color: #dbe7ef;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: .95rem;
+}
+.hero {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: white;
+    padding: 100px 7% 110px;
+}
+.hero-content { max-width: 900px; }
+.badge {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 30px;
+    padding: 7px 15px;
+    margin-bottom: 25px;
+    font-size: .85rem;
+    color: #e8f5f6;
+}
+h1 {
+    font-size: clamp(2.5rem, 6vw, 4.7rem);
+    line-height: 1.05;
+    margin-bottom: 24px;
+}
+.hero h1 span { color: #7ed6d2; }
+.hero p {
+    max-width: 720px;
+    font-size: 1.2rem;
+    color: #d9e8ef;
+}
+.cta {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 13px 24px;
+    border-radius: 8px;
+    background: var(--gold);
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 700;
+}
+section { padding: 75px 7%; }
+.section-inner { max-width: 1100px; margin: auto; }
+.section-title {
+    font-size: 2rem;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+.section-intro {
+    color: var(--muted);
+    max-width: 760px;
+    margin-bottom: 38px;
+}
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+.card {
+    padding: 28px;
+    border: 1px solid #e2e9ee;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 7px 25px rgba(11,31,51,.05);
+}
+.card h3 { color: var(--blue); margin-bottom: 10px; }
+.card p { color: var(--muted); font-size: .95rem; }
+.workflow {
+    background: var(--light);
+}
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+}
+.step {
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    border-left: 4px solid var(--teal);
+}
+.step strong { display: block; color: var(--navy); margin-bottom: 5px; }
+.about {
+    max-width: 850px;
+}
+.about p { margin-bottom: 16px; color: var(--muted); }
+footer {
+    background: var(--navy);
+    color: #b9cbd6;
+    padding: 35px 7%;
+    text-align: center;
+    font-size: .9rem;
+}
+footer a { color: #dcecef; text-decoration: none; }
+@media (max-width: 650px) {
+    nav { padding: 18px 5%; }
+    nav a { margin-left: 12px; font-size: .8rem; }
+    .hero { padding: 75px 6%; }
+    section { padding: 55px 6%; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Evidora <span>Nexus</span></div>
+    <div>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="privacy.html">Privacy</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <div class="badge">AI Research Intelligence</div>
+        <h1>Turn research ideas into <span>evidence-grounded studies.</span></h1>
+        <p>
+            Evidora Nexus helps researchers discover evidence, understand research landscapes,
+            identify candidate opportunities, formulate research questions, and develop
+            stronger research designs.
+        </p>
+        <a class="cta" href="#features">Explore Evidora Nexus</a>
+    </div>
+</header>
+
+<section id="features">
+    <div class="section-inner">
+        <h2 class="section-title">Research intelligence, from idea to blueprint.</h2>
+        <p class="section-intro">
+            Evidora Nexus connects evidence discovery with structured research reasoning
+            so researchers can move from an initial idea toward a defensible research plan.
+        </p>
+
+        <div class="features">
+            <div class="card">
+                <h3>Evidence Discovery</h3>
+                <p>Explore relevant scholarly literature and build an evidence-informed view of a research topic.</p>
+            </div>
+            <div class="card">
+                <h3>Research Landscape</h3>
+                <p>Organize the literature landscape to reveal themes, evidence patterns, and areas requiring further investigation.</p>
+            </div>
+            <div class="card">
+                <h3>Opportunity Intelligence</h3>
+                <p>Identify candidate research opportunities from evidence patterns without presenting AI-generated claims as confirmed gaps.</p>
+            </div>
+            <div class="card">
+                <h3>Research Questions</h3>
+                <p>Develop candidate research questions, variables, hypotheses, and validation considerations.</p>
+            </div>
+            <div class="card">
+                <h3>Methodology & Experiments</h3>
+                <p>Generate domain-aware methodological and experimental planning suggestions appropriate to the research context.</p>
+            </div>
+            <div class="card">
+                <h3>Research Blueprint</h3>
+                <p>Bring the research plan together into a structured blueprint that researchers can review, refine, and operationalize.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="workflow">
+    <div class="section-inner">
+        <h2 class="section-title">From idea to research blueprint</h2>
+        <p class="section-intro">
+            The platform adapts its reasoning to the characteristics of the research problem,
+            rather than forcing every discipline into the same experimental template.
+        </p>
+
+        <div class="steps">
+            <div class="step"><strong>01 · Idea</strong>Define the research problem.</div>
+            <div class="step"><strong>02 · Evidence</strong>Discover relevant evidence.</div>
+            <div class="step"><strong>03 · Landscape</strong>Understand the research field.</div>
+            <div class="step"><strong>04 · Opportunity</strong>Identify candidate opportunities.</div>
+            <div class="step"><strong>05 · Question</strong>Refine research questions.</div>
+            <div class="step"><strong>06 · Method</strong>Plan the methodology.</div>
+            <div class="step"><strong>07 · Experiment</strong>Design evaluation strategies.</div>
+            <div class="step"><strong>08 · Blueprint</strong>Assemble the research plan.</div>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <div class="section-inner about">
+        <h2 class="section-title">About Evidora Nexus</h2>
+        <p>
+            Evidora Nexus is an AI-powered research intelligence platform designed to support
+            researchers throughout the early stages of research planning.
+        </p>
+        <p>
+            Its purpose is not to replace scholarly judgment. Instead, it helps researchers
+            organize evidence, explore research possibilities, and develop structured,
+            reviewable research plans.
+        </p>
+        <p>
+            Research outputs generated by the platform should be critically reviewed and
+            validated by the researcher before being used in academic, clinical, technical,
+            policy, or other professional contexts.
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Evidora Nexus. All rights reserved.</p>
+    <p><a href="privacy.html">Privacy Policy</a></p>
+</footer>
+
+</body>
+</html>
