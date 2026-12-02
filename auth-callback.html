@@ -79,15 +79,16 @@
     (function () {
       const params = new URLSearchParams(window.location.search);
       const code = params.get('code');
-
-      const appUrl = code
-        ? 'ai.evidora.nexus://login-callback?code=' +
-          encodeURIComponent(code)
-        : 'ai.evidora.nexus://login-callback';
-
+      
       const button = document.getElementById('openApp');
 
-      button.href = appUrl;
+      const intentUrl = code
+        ? 'intent://login-callback?code=' +
+            encodeURIComponent(code) +
+            '#Intent;scheme=ai.evidora.nexus;package=ai.evidora.nexus;end'
+        : 'intent://login-callback#Intent;scheme=ai.evidora.nexus;package=ai.evidora.nexus;end';
+
+        button.href = intentUrl;
     })();
   </script>
 </body>
