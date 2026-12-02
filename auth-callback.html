@@ -74,22 +74,50 @@
       If the app does not open automatically, tap the button above.
     </div>
   </div>
-
   <script>
-    (function () {
-      const params = new URLSearchParams(window.location.search);
-      const code = params.get('code');
-      
-      const button = document.getElementById('openApp');
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
 
-      const intentUrl = code
-        ? 'intent://login-callback?code=' +
-            encodeURIComponent(code) +
-            '#Intent;scheme=ai.evidora.nexus;package=ai.evidora.nexus;end'
-        : 'intent://login-callback#Intent;scheme=ai.evidora.nexus;package=ai.evidora.nexus;end';
+    const button = document.getElementById('openApp');
 
-        button.href = intentUrl;
-    })();
-  </script>
+    const appSchemeUrl = code
+      ? 'ai.evidora.nexus://login-callback?code=' +
+          encodeURIComponent(code)
+      : 'ai.evidora.nexus://login-callback';
+
+    const intentUrl = code
+      ? 'intent://login-callback?code=' +
+          encodeURIComponent(code) +
+          '#Intent;scheme=ai.evidora.nexus;package=ai.evidora.nexus;' +
+          'S.browser_fallback_url=' +
+          encodeURIComponent(
+            'https://simeonaj.github.io/evidora-nexus-web/'
+          ) +
+          ';end'
+      : 'intent://login-callback#Intent;' +
+          'scheme=ai.evidora.nexus;' +
+          'package=ai.evidora.nexus;' +
+          'S.browser_fallback_url=' +
+          encodeURIComponent(
+            'https://simeonaj.github.io/evidora-nexus-web/'
+          ) +
+          ';end';
+
+    button.removeAttribute('href');
+
+    button.addEventListener('click', function (event) {
+      event.preventDefault();
+
+      // Primary Android app handoff.
+      window.location.href = intentUrl;
+
+      // Fallback to the registered custom scheme.
+      setTimeout(function () {
+        window.location.href = appSchemeUrl;
+      }, 1200);
+    });
+  })();
+</script>
 </body>
 </html>
