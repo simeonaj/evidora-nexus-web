@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evidora Nexus — Confirming Account</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background: #f5f8fa;
+      color: #17324d;
+      text-align: center;
+    }
+
+    .card {
+      max-width: 520px;
+      margin: 24px;
+      padding: 40px 32px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin-bottom: 12px;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 14px 24px;
+      border-radius: 8px;
+      background: #176b87;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Email Confirmed</h1>
+
+    <p>
+      Your Evidora Nexus account has been confirmed.
+    </p>
+
+    <p>
+      Opening the Evidora Nexus app...
+    </p>
+
+    <a id="openApp" class="button" href="#">
+      Open Evidora Nexus
+    </a>
+  </div>
+
+  <script>
+    const hash = window.location.hash;
+    const query = window.location.search;
+
+    const appUrl =
+      'ai.evidora.nexus://login-callback' +
+      query +
+      hash;
+
+    document.getElementById('openApp').href = appUrl;
+
+    setTimeout(() => {
+      window.location.href = appUrl;
+    }, 800);
+  </script>
+</body>
+</html>
