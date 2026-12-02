@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Evidora Nexus — Confirming Account</title>
+  <title>Evidora Nexus — Email Confirmed</title>
+
   <style>
     body {
       margin: 0;
@@ -18,16 +19,16 @@
     }
 
     .card {
-      max-width: 520px;
-      margin: 24px;
-      padding: 40px 32px;
-      background: white;
+      width: min(520px, calc(100% - 48px));
+      padding: 40px 28px;
+      background: #ffffff;
       border-radius: 16px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      box-sizing: border-box;
     }
 
     h1 {
-      margin-bottom: 12px;
+      margin: 0 0 14px;
     }
 
     p {
@@ -40,9 +41,15 @@
       padding: 14px 24px;
       border-radius: 8px;
       background: #176b87;
-      color: white;
+      color: #ffffff;
       text-decoration: none;
       font-weight: 600;
+    }
+
+    .status {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #5f6b76;
     }
   </style>
 </head>
@@ -52,32 +59,36 @@
     <h1>Email Confirmed</h1>
 
     <p>
-      Your Evidora Nexus account has been confirmed.
+      Your Evidora Nexus account has been confirmed successfully.
     </p>
 
     <p>
-      Opening the Evidora Nexus app...
+      Tap the button below to return to the Evidora Nexus app.
     </p>
 
     <a id="openApp" class="button" href="#">
       Open Evidora Nexus
     </a>
+
+    <div class="status">
+      If the app does not open automatically, tap the button above.
+    </div>
   </div>
 
   <script>
-    const hash = window.location.hash;
-    const query = window.location.search;
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
 
-    const appUrl =
-      'ai.evidora.nexus://login-callback' +
-      query +
-      hash;
+      const appUrl = code
+        ? 'ai.evidora.nexus://login-callback?code=' +
+          encodeURIComponent(code)
+        : 'ai.evidora.nexus://login-callback';
 
-    document.getElementById('openApp').href = appUrl;
+      const button = document.getElementById('openApp');
 
-    setTimeout(() => {
-      window.location.href = appUrl;
-    }, 800);
+      button.href = appUrl;
+    })();
   </script>
 </body>
 </html>
