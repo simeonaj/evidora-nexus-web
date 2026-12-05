@@ -3,249 +3,1251 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Evidora Nexus — AI Research Intelligence. Discover evidence, identify opportunities, and build stronger research.">
+
+<meta name="description" content="Evidora Nexus is an AI Research Intelligence platform that helps researchers discover evidence, identify candidate research opportunities, formulate stronger research questions, and build structured research blueprints.">
+
+<meta name="keywords" content="AI research, research intelligence, academic research, research discovery, research questions, research methodology, research planning, evidence synthesis, researchers, PhD research">
+
+<meta name="author" content="Evidora Nexus">
+
+<meta property="og:title" content="Evidora Nexus — AI Research Intelligence">
+<meta property="og:description" content="Discover evidence. Identify opportunities. Build stronger research.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simeonaj.github.io/evidora-nexus-web/">
+
 <title>Evidora Nexus — AI Research Intelligence</title>
+
 <style>
 :root {
-    --navy: #0b1f33;
+    --navy: #071a2b;
+    --navy-2: #0b263d;
     --blue: #176b87;
+    --blue-light: #2c91ad;
     --teal: #168c8c;
+    --teal-light: #54c8c0;
     --gold: #d6a84f;
+    --gold-light: #f0cf7a;
     --light: #f5f8fa;
-    --text: #203040;
-    --muted: #667788;
+    --light-blue: #edf7fa;
+    --text: #1c3040;
+    --muted: #647789;
+    --border: #dfe8ed;
     --white: #ffffff;
+    --shadow: 0 18px 50px rgba(7, 26, 43, .08);
+    --shadow-lg: 0 30px 80px rgba(7, 26, 43, .14);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
     color: var(--text);
     background: var(--white);
-    line-height: 1.6;
+    line-height: 1.65;
+    overflow-x: hidden;
 }
+
+a {
+    text-decoration: none;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: 0 auto;
+}
+
+/* NAVIGATION */
+
 nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(7, 26, 43, .96);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.nav-inner {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: var(--white);
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -.3px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #dce9ef;
+    font-size: .91rem;
+    font-weight: 500;
+    transition: color .2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--gold-light);
+}
+
+.nav-cta {
+    padding: 10px 18px;
+    border: 1px solid rgba(214,168,79,.75);
+    border-radius: 8px;
+    color: var(--gold-light) !important;
+    font-weight: 700 !important;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    color: var(--white);
+    background:
+        radial-gradient(circle at 80% 20%, rgba(84,200,192,.16), transparent 32%),
+        radial-gradient(circle at 15% 85%, rgba(214,168,79,.10), transparent 28%),
+        linear-gradient(135deg, var(--navy), var(--navy-2) 55%, var(--blue));
+    padding: 105px 0 115px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 50%;
+    right: -180px;
+    top: -190px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(255,255,255,.05);
+    border-radius: 50%;
+    right: -90px;
+    top: -90px;
+}
+
+.hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(330px, .8fr);
+    gap: 70px;
+    align-items: center;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 13px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 30px;
+    background: rgba(255,255,255,.06);
+    color: #e4f4f4;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 5px rgba(214,168,79,.12);
+}
+
+h1 {
+    max-width: 820px;
+    font-size: clamp(2.7rem, 5.5vw, 5.2rem);
+    line-height: 1.02;
+    letter-spacing: -2.5px;
+    margin-bottom: 27px;
+}
+
+.hero h1 span {
+    color: var(--teal-light);
+}
+
+.hero-copy {
+    max-width: 740px;
+    color: #d7e7ee;
+    font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 34px;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 23px;
+    border-radius: 9px;
+    font-size: .95rem;
+    font-weight: 750;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.primary-btn {
+    background: var(--gold);
+    color: var(--navy);
+    box-shadow: 0 10px 30px rgba(214,168,79,.18);
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    background: var(--gold-light);
+    box-shadow: 0 14px 34px rgba(214,168,79,.25);
+}
+
+.secondary-btn {
+    border: 1px solid rgba(255,255,255,.25);
+    color: var(--white);
+    background: rgba(255,255,255,.05);
+}
+
+.secondary-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,.10);
+}
+
+.hero-note {
+    margin-top: 18px;
+    color: #a9c2cd;
+    font-size: .82rem;
+}
+
+/* HERO VISUAL */
+
+.intelligence-card {
+    padding: 26px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 20px;
+    background: rgba(255,255,255,.07);
+    backdrop-filter: blur(15px);
+    box-shadow: var(--shadow-lg);
+}
+
+.intelligence-card-label {
+    color: var(--gold-light);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.pipeline {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.pipeline-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    background: rgba(255,255,255,.055);
+    color: #e4eef2;
+    font-size: .88rem;
+}
+
+.pipeline-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    border-radius: 50%;
+    background: rgba(84,200,192,.13);
+    color: var(--teal-light);
+    font-size: .7rem;
+    font-weight: 800;
+}
+
+.pipeline-arrow {
+    text-align: center;
+    color: rgba(255,255,255,.3);
+    font-size: .7rem;
+    line-height: .7;
+}
+
+/* GLOBAL STRIP */
+
+.global-strip {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.global-strip-inner {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.global-strip strong {
+    color: var(--navy);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 92px 0;
+}
+
+.section-light {
+    background: var(--light);
+}
+
+.section-blue {
+    background: var(--light-blue);
+}
+
+.section-heading {
+    max-width: 800px;
+    margin-bottom: 48px;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 11px;
+    color: var(--teal);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    color: var(--navy);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+}
+
+.section-intro {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 780px;
+}
+
+/* WHAT IS */
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.intro-statement {
+    color: var(--navy);
+    font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+    line-height: 1.4;
+    font-weight: 650;
+}
+
+.intro-text p {
+    color: var(--muted);
+    margin-bottom: 17px;
+}
+
+.intro-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    position: relative;
+    padding: 30px;
+    min-height: 220px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 55px rgba(7,26,43,.11);
+}
+
+.card-number {
+    color: var(--gold);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.card h3 {
+    color: var(--navy);
+    font-size: 1.12rem;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: .94rem;
+}
+
+/* WORKFLOW */
+
+.workflow-intro {
+    display: grid;
+    grid-template-columns: .7fr 1.3fr;
+    gap: 65px;
+    align-items: start;
+    margin-bottom: 45px;
+}
+
+.workflow-tagline {
+    color: var(--navy);
+    font-size: 1.55rem;
+    line-height: 1.35;
+    font-weight: 700;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.step {
+    padding: 21px;
+    min-height: 135px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: 0 7px 25px rgba(11,31,51,.045);
+}
+
+.step-number {
+    color: var(--teal);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.step strong {
+    display: block;
+    color: var(--navy);
+    margin: 8px 0 6px;
+}
+
+.step span {
+    color: var(--muted);
+    font-size: .86rem;
+}
+
+/* AUDIENCE */
+
+.audience-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.audience {
+    padding: 25px 22px;
+    border-radius: 14px;
+    background: var(--white);
+    border: 1px solid var(--border);
+}
+
+.audience h3 {
+    color: var(--navy);
+    font-size: 1rem;
+    margin-bottom: 7px;
+}
+
+.audience p {
+    color: var(--muted);
+    font-size: .86rem;
+}
+
+/* TRUST */
+
+.trust {
+    background:
+        linear-gradient(135deg, #081d30, #0b3047);
+    color: white;
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.trust .section-title {
+    color: white;
+}
+
+.trust .section-intro {
+    color: #b9ced8;
+}
+
+.safeguards {
+    display: grid;
+    gap: 12px;
+}
+
+.safeguard {
+    padding: 18px 20px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 11px;
+    background: rgba(255,255,255,.045);
+}
+
+.safeguard strong {
+    display: block;
+    color: #e9f5f6;
+    margin-bottom: 4px;
+    font-size: .94rem;
+}
+
+.safeguard span {
+    color: #a9c2cd;
+    font-size: .84rem;
+}
+
+/* BETA */
+
+.beta {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(84,200,192,.15), transparent 30%),
+        var(--light-blue);
+}
+
+.beta-card {
+    padding: 58px;
+    border-radius: 22px;
+    border: 1px solid #d4e8ee;
+    background: var(--white);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+}
+
+.beta-card .section-title {
+    max-width: 760px;
+    margin: 0 auto 16px;
+}
+
+.beta-card .section-intro {
+    margin: 0 auto;
+}
+
+.beta-actions {
+    margin-top: 30px;
+}
+
+.beta-note {
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: .82rem;
+}
+
+/* FINAL CTA */
+
+.final-cta {
+    padding: 75px 0;
+    background: var(--navy);
+    color: white;
+    text-align: center;
+}
+
+.final-cta h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    margin-bottom: 13px;
+}
+
+.final-cta p {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #b9ced8;
+}
+
+/* FOOTER */
+
+footer {
+    background: #05131f;
+    color: #91a8b5;
+    padding: 32px 0;
+    font-size: .82rem;
+}
+
+.footer-inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 22px 7%;
-    background: var(--navy);
+    gap: 25px;
+}
+
+.footer-brand {
     color: white;
-}
-.logo {
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: .3px;
-}
-.logo span { color: var(--gold); }
-nav a {
-    color: #dbe7ef;
-    text-decoration: none;
-    margin-left: 25px;
-    font-size: .95rem;
-}
-.hero {
-    background: linear-gradient(135deg, var(--navy), var(--blue));
-    color: white;
-    padding: 100px 7% 110px;
-}
-.hero-content { max-width: 900px; }
-.badge {
-    display: inline-block;
-    border: 1px solid rgba(255,255,255,.3);
-    border-radius: 30px;
-    padding: 7px 15px;
-    margin-bottom: 25px;
-    font-size: .85rem;
-    color: #e8f5f6;
-}
-h1 {
-    font-size: clamp(2.5rem, 6vw, 4.7rem);
-    line-height: 1.05;
-    margin-bottom: 24px;
-}
-.hero h1 span { color: #7ed6d2; }
-.hero p {
-    max-width: 720px;
-    font-size: 1.2rem;
-    color: #d9e8ef;
-}
-.cta {
-    display: inline-block;
-    margin-top: 32px;
-    padding: 13px 24px;
-    border-radius: 8px;
-    background: var(--gold);
-    color: var(--navy);
-    text-decoration: none;
     font-weight: 700;
 }
-section { padding: 75px 7%; }
-.section-inner { max-width: 1100px; margin: auto; }
-.section-title {
-    font-size: 2rem;
-    color: var(--navy);
-    margin-bottom: 12px;
+
+.footer-brand span {
+    color: var(--gold);
 }
-.section-intro {
-    color: var(--muted);
-    max-width: 760px;
-    margin-bottom: 38px;
-}
-.features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+
+.footer-links {
+    display: flex;
     gap: 22px;
 }
-.card {
-    padding: 28px;
-    border: 1px solid #e2e9ee;
-    border-radius: 14px;
-    background: white;
-    box-shadow: 0 7px 25px rgba(11,31,51,.05);
+
+footer a {
+    color: #b9cbd4;
 }
-.card h3 { color: var(--blue); margin-bottom: 10px; }
-.card p { color: var(--muted); font-size: .95rem; }
-.workflow {
-    background: var(--light);
+
+footer a:hover {
+    color: var(--gold-light);
 }
-.steps {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 14px;
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .hero-grid,
+    .intro-grid,
+    .trust-grid,
+    .workflow-intro {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-grid {
+        gap: 45px;
+    }
+
+    .intelligence-card {
+        max-width: 600px;
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .audience-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
-.step {
-    padding: 20px;
-    background: white;
-    border-radius: 10px;
-    border-left: 4px solid var(--teal);
-}
-.step strong { display: block; color: var(--navy); margin-bottom: 5px; }
-.about {
-    max-width: 850px;
-}
-.about p { margin-bottom: 16px; color: var(--muted); }
-footer {
-    background: var(--navy);
-    color: #b9cbd6;
-    padding: 35px 7%;
-    text-align: center;
-    font-size: .9rem;
-}
-footer a { color: #dcecef; text-decoration: none; }
-@media (max-width: 650px) {
-    nav { padding: 18px 5%; }
-    nav a { margin-left: 12px; font-size: .8rem; }
-    .hero { padding: 75px 6%; }
-    section { padding: 55px 6%; }
+
+@media (max-width: 680px) {
+    .nav-inner {
+        min-height: 68px;
+    }
+
+    .nav-links a:not(.nav-cta) {
+        display: none;
+    }
+
+    .nav-links {
+        gap: 0;
+    }
+
+    .hero {
+        padding: 75px 0 80px;
+    }
+
+    h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+    }
+
+    section {
+        padding: 68px 0;
+    }
+
+    .features,
+    .steps,
+    .audience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .global-strip-inner {
+        padding: 18px 0;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .beta-card {
+        padding: 35px 22px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 }
 </style>
 </head>
+
 <body>
 
+<!-- NAVIGATION -->
 <nav>
-    <div class="logo">Evidora <span>Nexus</span></div>
-    <div>
-        <a href="#features">Features</a>
-        <a href="#about">About</a>
-        <a href="privacy.html">Privacy</a>
+    <div class="container nav-inner">
+        <a href="#" class="logo">Evidora <span>Nexus</span></a>
+
+        <div class="nav-links">
+            <a href="#capabilities">Capabilities</a>
+            <a href="#workflow">How It Works</a>
+            <a href="#researchers">Researchers</a>
+            <a href="#trust">Trust</a>
+            <a href="privacy.html">Privacy</a>
+            <a class="nav-cta" href="https://simeonaj.github.io/evidora-nexus-web/app/">Try the App</a>
+        </div>
     </div>
 </nav>
 
+<!-- HERO -->
 <header class="hero">
-    <div class="hero-content">
-        <div class="badge">AI Research Intelligence</div>
-        <h1>Turn research ideas into <span>evidence-grounded studies.</span></h1>
-        <p>
-            Evidora Nexus helps researchers discover evidence, understand research landscapes,
-            identify candidate opportunities, formulate research questions, and develop
-            stronger research designs.
-        </p>
-        <a class="cta" href="#features">Explore Evidora Nexus</a>
+    <div class="container hero-grid">
+
+        <div>
+            <div class="badge">Public Beta · AI Research Intelligence</div>
+
+            <h1>
+                From research idea to
+                <span>stronger research.</span>
+            </h1>
+
+            <p class="hero-copy">
+                Evidora Nexus helps researchers discover evidence, understand research
+                landscapes, identify candidate opportunities, formulate research questions,
+                and develop structured research plans.
+            </p>
+
+            <div class="hero-actions">
+                <a class="primary-btn" href="https://simeonaj.github.io/evidora-nexus-web/app/">
+                    Try Evidora Nexus
+                </a>
+
+                <a class="secondary-btn" href="#workflow">
+                    See How It Works
+                </a>
+            </div>
+
+            <p class="hero-note">
+                Built for researchers across disciplines. Now welcoming public beta users.
+            </p>
+        </div>
+
+        <div class="intelligence-card">
+            <div class="intelligence-card-label">
+                Research Intelligence Pipeline
+            </div>
+
+            <div class="pipeline">
+                <div class="pipeline-step">
+                    <span class="pipeline-number">01</span>
+                    <span>Research Idea</span>
+                </div>
+
+                <div class="pipeline-arrow">↓</div>
+
+                <div class="pipeline-step">
+                    <span class="pipeline-number">02</span>
+                    <span>Evidence &amp; Landscape</span>
+                </div>
+
+                <div class="pipeline-arrow">↓</div>
+
+                <div class="pipeline-step">
+                    <span class="pipeline-number">03</span>
+                    <span>Research Opportunities</span>
+                </div>
+
+                <div class="pipeline-arrow">↓</div>
+
+                <div class="pipeline-step">
+                    <span class="pipeline-number">04</span>
+                    <span>Questions &amp; Method</span>
+                </div>
+
+                <div class="pipeline-arrow">↓</div>
+
+                <div class="pipeline-step">
+                    <span class="pipeline-number">05</span>
+                    <span>Experiments &amp; Blueprint</span>
+                </div>
+            </div>
+        </div>
+
     </div>
 </header>
 
-<section id="features">
-    <div class="section-inner">
-        <h2 class="section-title">Research intelligence, from idea to blueprint.</h2>
-        <p class="section-intro">
-            Evidora Nexus connects evidence discovery with structured research reasoning
-            so researchers can move from an initial idea toward a defensible research plan.
-        </p>
+<!-- GLOBAL POSITIONING -->
+<div class="global-strip">
+    <div class="container global-strip-inner">
+        <strong>For researchers worldwide</strong>
+        <span>•</span>
+        <span>Across disciplines</span>
+        <span>•</span>
+        <span>Evidence-informed</span>
+        <span>•</span>
+        <span>Researcher-led</span>
+    </div>
+</div>
+
+<!-- WHAT IS EVIDORA NEXUS -->
+<section>
+    <div class="container intro-grid">
+
+        <div>
+            <span class="eyebrow">Research Intelligence</span>
+
+            <h2 class="section-title">
+                Research is more than finding information.
+            </h2>
+
+            <p class="intro-statement">
+                The real challenge is turning evidence into a defensible direction for what to investigate next.
+            </p>
+        </div>
+
+        <div class="intro-text">
+            <p>
+                Evidora Nexus is an AI-powered research intelligence platform designed
+                to support researchers from the early exploration of a research idea
+                through the development of a structured research plan.
+            </p>
+
+            <p>
+                It connects evidence discovery, research-landscape analysis,
+                opportunity intelligence, research-question development,
+                methodology, experimentation, and research planning in one workflow.
+            </p>
+
+            <p>
+                The goal is not to replace scholarly expertise. It is to help researchers
+                investigate ideas more systematically and make better-informed research decisions.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities" class="section-light">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">What Evidora Nexus Does</span>
+
+            <h2 class="section-title">
+                Research intelligence, from idea to blueprint.
+            </h2>
+
+            <p class="section-intro">
+                A connected research workflow designed to help you move from an initial
+                idea toward evidence-informed research planning.
+            </p>
+        </div>
 
         <div class="features">
+
             <div class="card">
+                <div class="card-number">01 · EVIDENCE</div>
                 <h3>Evidence Discovery</h3>
-                <p>Explore relevant scholarly literature and build an evidence-informed view of a research topic.</p>
+                <p>
+                    Explore relevant scholarly literature and develop an evidence-informed
+                    understanding of the research problem.
+                </p>
             </div>
+
             <div class="card">
+                <div class="card-number">02 · LANDSCAPE</div>
                 <h3>Research Landscape</h3>
-                <p>Organize the literature landscape to reveal themes, evidence patterns, and areas requiring further investigation.</p>
+                <p>
+                    Organize the literature landscape to understand themes, evidence
+                    patterns, and areas requiring further investigation.
+                </p>
             </div>
+
             <div class="card">
+                <div class="card-number">03 · OPPORTUNITY</div>
                 <h3>Opportunity Intelligence</h3>
-                <p>Identify candidate research opportunities from evidence patterns without presenting AI-generated claims as confirmed gaps.</p>
+                <p>
+                    Identify candidate research opportunities from evidence patterns
+                    without presenting AI-generated claims as confirmed research gaps.
+                </p>
             </div>
+
             <div class="card">
+                <div class="card-number">04 · QUESTION</div>
                 <h3>Research Questions</h3>
-                <p>Develop candidate research questions, variables, hypotheses, and validation considerations.</p>
+                <p>
+                    Develop candidate research questions, hypotheses, variables,
+                    and validation considerations appropriate to the research context.
+                </p>
             </div>
+
             <div class="card">
-                <h3>Methodology & Experiments</h3>
-                <p>Generate domain-aware methodological and experimental planning suggestions appropriate to the research context.</p>
+                <div class="card-number">05 · METHOD</div>
+                <h3>Methodology &amp; Experiments</h3>
+                <p>
+                    Generate domain-aware methodological and experimental planning
+                    suggestions rather than forcing every research problem into one template.
+                </p>
             </div>
+
             <div class="card">
+                <div class="card-number">06 · BLUEPRINT</div>
                 <h3>Research Blueprint</h3>
-                <p>Bring the research plan together into a structured blueprint that researchers can review, refine, and operationalize.</p>
+                <p>
+                    Bring the research plan together into a structured blueprint
+                    that researchers can review, refine, and operationalize.
+                </p>
             </div>
+
         </div>
     </div>
 </section>
 
-<section class="workflow">
-    <div class="section-inner">
-        <h2 class="section-title">From idea to research blueprint</h2>
-        <p class="section-intro">
-            The platform adapts its reasoning to the characteristics of the research problem,
-            rather than forcing every discipline into the same experimental template.
-        </p>
+<!-- WORKFLOW -->
+<section id="workflow" class="workflow">
+    <div class="container">
+
+        <div class="workflow-intro">
+
+            <div>
+                <span class="eyebrow">How It Works</span>
+
+                <h2 class="section-title">
+                    From idea to research blueprint.
+                </h2>
+            </div>
+
+            <p class="workflow-tagline">
+                One connected workflow for investigating what is known,
+                what may be missing, and what could be studied next.
+            </p>
+
+        </div>
 
         <div class="steps">
-            <div class="step"><strong>01 · Idea</strong>Define the research problem.</div>
-            <div class="step"><strong>02 · Evidence</strong>Discover relevant evidence.</div>
-            <div class="step"><strong>03 · Landscape</strong>Understand the research field.</div>
-            <div class="step"><strong>04 · Opportunity</strong>Identify candidate opportunities.</div>
-            <div class="step"><strong>05 · Question</strong>Refine research questions.</div>
-            <div class="step"><strong>06 · Method</strong>Plan the methodology.</div>
-            <div class="step"><strong>07 · Experiment</strong>Design evaluation strategies.</div>
-            <div class="step"><strong>08 · Blueprint</strong>Assemble the research plan.</div>
+
+            <div class="step">
+                <div class="step-number">01</div>
+                <strong>Idea</strong>
+                <span>Define the research problem.</span>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <strong>Evidence</strong>
+                <span>Discover relevant scholarly evidence.</span>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <strong>Landscape</strong>
+                <span>Understand the research field.</span>
+            </div>
+
+            <div class="step">
+                <div class="step-number">04</div>
+                <strong>Opportunity</strong>
+                <span>Identify candidate opportunities.</span>
+            </div>
+
+            <div class="step">
+                <div class="step-number">05</div>
+                <strong>Question</strong>
+                <span>Develop stronger research questions.</span>
+            </div>
+
+            <div class="step">
+                <div class="step-number">06</div>
+                <strong>Method</strong>
+                <span>Plan a context-appropriate methodology.</span>
+            </div>
+
+            <div class="step">
+                <div class="step-number">07</div>
+                <strong>Experiment</strong>
+                <span>Design evaluation and validation strategies.</span>
+            </div>
+
+            <div class="step">
+                <div class="step-number">08</div>
+                <strong>Blueprint</strong>
+                <span>Assemble a structured research plan.</span>
+            </div>
+
         </div>
     </div>
 </section>
 
-<section id="about">
-    <div class="section-inner about">
-        <h2 class="section-title">About Evidora Nexus</h2>
-        <p>
-            Evidora Nexus is an AI-powered research intelligence platform designed to support
-            researchers throughout the early stages of research planning.
-        </p>
-        <p>
-            Its purpose is not to replace scholarly judgment. Instead, it helps researchers
-            organize evidence, explore research possibilities, and develop structured,
-            reviewable research plans.
-        </p>
-        <p>
-            Research outputs generated by the platform should be critically reviewed and
-            validated by the researcher before being used in academic, clinical, technical,
-            policy, or other professional contexts.
-        </p>
+<!-- FOR RESEARCHERS -->
+<section id="researchers" class="section-blue">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">Built for Researchers</span>
+
+            <h2 class="section-title">
+                Designed for the way research actually happens.
+            </h2>
+
+            <p class="section-intro">
+                Evidora Nexus is designed for researchers at different stages of
+                investigation and across different academic and professional disciplines.
+            </p>
+        </div>
+
+        <div class="audience-grid">
+
+            <div class="audience">
+                <h3>Faculty &amp; Academics</h3>
+                <p>
+                    Explore emerging research directions and structure new research programmes.
+                </p>
+            </div>
+
+            <div class="audience">
+                <h3>PhD &amp; Master's Researchers</h3>
+                <p>
+                    Move from an initial research idea toward clearer questions and methodology.
+                </p>
+            </div>
+
+            <div class="audience">
+                <h3>Research Supervisors</h3>
+                <p>
+                    Support researchers with a structured framework for early-stage research development.
+                </p>
+            </div>
+
+            <div class="audience">
+                <h3>Research Teams</h3>
+                <p>
+                    Organize evidence and research planning around a shared research direction.
+                </p>
+            </div>
+
+        </div>
     </div>
 </section>
 
+<!-- TRUST / RESPONSIBLE RESEARCH -->
+<section id="trust" class="trust">
+    <div class="container trust-grid">
+
+        <div>
+            <span class="eyebrow">Responsible Research Intelligence</span>
+
+            <h2 class="section-title">
+                AI-assisted does not mean researcher-independent.
+            </h2>
+
+            <p class="section-intro">
+                Evidora Nexus is designed to support research judgment—not replace it.
+                Its outputs are intended to be investigated, reviewed, challenged,
+                and validated by researchers.
+            </p>
+        </div>
+
+        <div class="safeguards">
+
+            <div class="safeguard">
+                <strong>Candidate opportunities are not confirmed gaps.</strong>
+                <span>
+                    Research opportunities generated from evidence patterns require
+                    researcher verification and interpretation.
+                </span>
+            </div>
+
+            <div class="safeguard">
+                <strong>AI-generated plans are proposals.</strong>
+                <span>
+                    Research questions, methodologies, experiments, and blueprints
+                    should be reviewed before operational use.
+                </span>
+            </div>
+
+            <div class="safeguard">
+                <strong>Evidence matters.</strong>
+                <span>
+                    The platform is designed around evidence discovery and evidence-aware
+                    research reasoning rather than unsupported claims.
+                </span>
+            </div>
+
+            <div class="safeguard">
+                <strong>Researchers remain responsible for decisions.</strong>
+                <span>
+                    Final research design, interpretation, validation, and scholarly
+                    judgment remain with the researcher.
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- PUBLIC BETA -->
+<section class="beta">
+    <div class="container">
+
+        <div class="beta-card">
+
+            <span class="eyebrow">Public Beta</span>
+
+            <h2 class="section-title">
+                Help shape the future of research intelligence.
+            </h2>
+
+            <p class="section-intro">
+                Evidora Nexus is now welcoming researchers from around the world.
+                Use the platform with a real research idea, explore the workflow,
+                and tell us what works, what needs improvement, and what you want next.
+            </p>
+
+            <div class="beta-actions">
+                <a class="primary-btn" href="https://simeonaj.github.io/evidora-nexus-web/app/">
+                    Join the Public Beta
+                </a>
+            </div>
+
+            <p class="beta-note">
+                Free public beta · Researcher feedback directly informs future development
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+    <div class="container">
+
+        <h2>Discover evidence. Identify opportunities. Build stronger research.</h2>
+
+        <p>
+            Start with a research idea and explore what Evidora Nexus can help you investigate.
+        </p>
+
+        <div class="hero-actions" style="justify-content:center;">
+            <a class="primary-btn" href="https://simeonaj.github.io/evidora-nexus-web/app/">
+                Try Evidora Nexus
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-    <p>&copy; 2026 Evidora Nexus. All rights reserved.</p>
-    <p><a href="privacy.html">Privacy Policy</a></p>
+    <div class="container footer-inner">
+
+        <div>
+            <div class="footer-brand">
+                Evidora <span>Nexus</span>
+            </div>
+
+            <div style="margin-top:5px;">
+                AI Research Intelligence
+            </div>
+
+            <div style="margin-top:8px;">
+                &copy; 2026 Evidora Nexus. All rights reserved.
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <a href="#capabilities">Capabilities</a>
+            <a href="#workflow">How It Works</a>
+            <a href="#trust">Responsible Research</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="https://simeonaj.github.io/evidora-nexus-web/app/">Try the App</a>
+        </div>
+
+    </div>
 </footer>
 
 </body>
 </html>
+
